@@ -3,20 +3,21 @@
 For the tester. The README is the user guide; this page is what to run, what to
 report, and what the log lines mean.
 
-## What to check on r70
+## What to check on r71
 
-r70 draws the cut and the dark part by shortening the sprites themselves instead of clipping them
-with a scissor. On the emulators it should look exactly like r68. On gu-native, the Android and
-Windows port that moves the HUD, the cut should now stay on the bar wherever the HUD puts it.
+r71 checks only the game's build ID and the bytes its hooks replace at start, so it loads beside the
+Frontier Style weapons' `mhgu-sdk.nro`, which hooks two functions it reads. It also writes its normal
+log lines at info level and ships `manifest.json` for mod managers. The gauge itself is r70's.
 
-1. On Eden, play one quest with a blade weapon. Compare the bar with r68: the coloured
-   part, the dark part past it, the glow and the edge glyph should look the same, and the bar should
-   refill at each colour change, and a full bar must reach its tip. The log must have `WSG r70 scissor
-   mask inserted`, `bar drawn plain` with `drawn` equal to `rect`, and `geometric cut` with `bar`,
-   `effect` and `shade` above 0.
-2. On Ryubing (`/mnt/storage2/Programs/Ryubing-1.3.3/run.sh`), play one quest and check the same.
-3. If you play on gu-native, play one quest there and send a screenshot of the bar. Say which
-   platform (Android or PC) and which HUD layout you use.
+Set `level = info` in Forge's `config.ini` first: the stock `level = error` now hides every WSG line
+but a failure.
+
+1. Install the Frontier Style weapon mods (`0-mhgu-sdk` loading first) and play one quest with a blade
+   weapon on MHGURecomp. The bar should look and refill as with r70. The log must have
+   `World Sharpness Gauge r71 loaded`, `WSG r71 scissor mask inserted`, `bar drawn plain` with
+   `drawn` equal to `rect`, and `geometric cut` with `bar`, `effect` and `shade` above 0, and no
+   `World Sharpness Gauge disabled` line.
+2. Play one quest without the Frontier Style mods and check the same.
 
 Delete any older folder of this mod first, or both builds will load together.
 
@@ -50,7 +51,7 @@ have one:
 - Forge log, if enabled: `forge.log` next to your game data
 
 Say which emulator you used and describe the hunt in the order you played it. The
-lines that matter start with `WSG r70`.
+lines that matter start with `WSG r71`.
 
 ## The log lines
 

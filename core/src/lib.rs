@@ -9,12 +9,11 @@
 //! base; main-relative code addresses are irrelevant to this crate.
 #![no_std]
 
-/// A required code window as it may legitimately be found: the original bytes, or the original
-/// bytes with another plugin's Forge entry hook (`ldr pc, [pc, #-4]` plus the detour address) over
-/// its first eight. Chaining onto such a hook keeps the game's function running behind it.
-pub fn window_matches(actual: &[u8; 32], expected: &[u8; 32]) -> bool {
-    actual == expected
-        || (actual[..4] == 0xe51f_f004u32.to_le_bytes() && actual[8..] == expected[8..])
+/// A hook site's 8 bytes as they may legitimately be found: the game's, or another plugin's Forge
+/// entry hook (`ldr pc, [pc, #-4]` plus its detour address). Every detour here calls the original
+/// once, so chaining onto such a hook keeps the other plugin's hook and the game's function running.
+pub fn site_matches(actual: &[u8; 8], expected: &[u8; 8]) -> bool {
+    actual == expected || actual[..4] == 0xe51f_f004u32.to_le_bytes()
 }
 
 /// The bar's box on screen, from the matrix words it was actually drawn with: the same corners as

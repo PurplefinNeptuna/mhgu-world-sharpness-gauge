@@ -1,0 +1,12 @@
+{
+  "manifest_version": 1,
+  "id": "PurplefinNeptuna/world-sharpness-gauge",
+  "version": "0.71.0",
+  "name": "World Sharpness Gauge",
+  "authors": ["PurplefinNeptuna"],
+  "description": "Turns the sharpness bar into a gauge like the one in Monster Hunter: World.",
+  "gamebananalink": "https://gamebanana.com/mods/735541",
+  "requires": {},
+  "conflicts": {},
+  "load": {"after": [], "before": []}
+}

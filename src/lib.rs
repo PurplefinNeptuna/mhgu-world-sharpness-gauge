@@ -7,8 +7,8 @@
 //! the instance draw entry (main+0xa39300) records the row instance; the scissor mask's enter
 //! handler (main+0xa4ba94) writes the clip box in the call that applies it. The build writes game
 //! memory and inserts one GUI object, so it changes what is drawn. `src/gui.rs` names the native
-//! code its row gates rest on. Forge supplies lifecycle, allocation and logging; stock Forge
-//! filters levels below ERROR, hence log::error! for diagnostics.
+//! code its row gates rest on. Forge supplies lifecycle, allocation and logging. A failure logs at
+//! error level; lifecycle and diagnostic lines log at info, which stock Forge's `level = error` hides.
 #![no_std]
 extern crate alloc;
 use core::sync::atomic::{AtomicU32, Ordering};
@@ -77,8 +77,8 @@ pub extern "C" fn forge_onInit() {
 }
 
 /// Logging runs here, outside the hook: one line per lifecycle event - a mask inserted, an
-/// insertion stopped at a stage, a gauge row torn down - and nothing per frame. Stock Forge keeps
-/// levels below ERROR out of the log, so these are error-level.
+/// insertion stopped at a stage, a gauge row torn down - and nothing per frame. A failed insertion
+/// or shade blade is an error; the rest is info.
 #[unsafe(no_mangle)]
 pub extern "C" fn forge_onUpdate(_delta: f32) {
     let _ = _delta;
@@ -87,7 +87,7 @@ pub extern "C" fn forge_onUpdate(_delta: f32) {
     if let Some(reading) = gui::tick() {
         match reading.outcome {
             Ok(done) => {
-                log::error!(concat!(
+                log::info!(concat!(
                     "WSG ",
                     env!("WSG_VERSION"),
                     " scissor mask inserted: mask={mask:#x} map={map:#x} entries={entries} cache={cache:#x} records={records} dim={dim:#x} clip={clip:#x}"
@@ -105,7 +105,7 @@ pub extern "C" fn forge_onUpdate(_delta: f32) {
                     ), stage = done.dim_stage);
                 }
             }
-            Err(49) => log::error!(concat!(
+            Err(49) => log::info!(concat!(
                 "WSG ",
                 env!("WSG_VERSION"),
                 " gauge row already carries the inserted mask marker; not inserting again"
@@ -125,7 +125,7 @@ pub extern "C" fn forge_onUpdate(_delta: f32) {
     // changes, not on every retry.
     let stage = gui::take_failure();
     if stage != 0 && stage != LAST_STAGE.swap(stage, Ordering::Relaxed) {
-        log::error!(concat!(
+        log::info!(concat!(
             "WSG ",
             env!("WSG_VERSION"),
             " gauge row check stopped at stage {stage}: instance={instance} controller={controller} gauge={gauge}"
@@ -138,14 +138,14 @@ pub extern "C" fn forge_onUpdate(_delta: f32) {
     // Whether the bar was drawn as the game placed it, and the box modelled from that draw against
     // the game's own rect: in a plain game the two must agree.
     if let Some((drawn, rect, plain)) = insert::take_rect_report() {
-        log::error!(concat!(
+        log::info!(concat!(
             "WSG ",
             env!("WSG_VERSION"),
             " bar drawn {kind}: drawn={drawn:?} rect={rect:?}"
         ), kind = if plain { "plain" } else { "rescaled" }, drawn = drawn, rect = rect);
     }
     if let Some(([bar, effect, edge, copy], draws)) = insert::take_crop_report() {
-        log::error!(concat!(
+        log::info!(concat!(
             "WSG ",
             env!("WSG_VERSION"),
             " geometric cut: bar={bar} effect={effect} edge={edge} shade={copy} of {draws} bar draws"
@@ -153,7 +153,7 @@ pub extern "C" fn forge_onUpdate(_delta: f32) {
     }
     // The fill's gates refused, or a native call was refused, so the stock bar is showing.
     if insert::take_fill_refused() {
-        log::error!(concat!(
+        log::info!(concat!(
             "WSG ",
             env!("WSG_VERSION"),
             " fill refused; the stock bar shows while it stays refused"
@@ -162,7 +162,7 @@ pub extern "C" fn forge_onUpdate(_delta: f32) {
     // The inserted mask's links went away, which is a gauge row ending with its quest.
     let misses = insert::misses();
     if misses > LAST_MISSES.swap(misses, Ordering::Relaxed) {
-        log::error!(concat!(
+        log::info!(concat!(
             "WSG ",
             env!("WSG_VERSION"),
             " inserted mask's links lost ({misses} times); captured addresses cleared"

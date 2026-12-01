@@ -1644,5 +1644,13 @@
       "romfs/nativeNX/plugins/world_sharpness_gauge.nro": "bfd9301f7ad2014971d2b056d088551b3a37313effc4139bc31a85c3e5e2600a"
     },
     "basis": "The user answered \"Both work\" when asked whether the 22:26 MHGURecomp run gave steady numbers and a full gauge with the dark part where it belongs."
+  },
+  "static_r71": {
+    "nro_sha256": "a9c9c639937352a5f89813ab08356aed7f27d82527cfba5ff9c9f219d40bd98e",
+    "host_tests": [
+      "core drawing: site_matches takes the game's 8 bytes or a foreign Forge pair, nothing else",
+      "32 host tests (13 behavior, 19 drawing, split from one file); verify: every window and the build ID note against the pinned NSO, hook window uniqueness, flag-rule audit, payload inventory with manifest.json"
+    ],
+    "runtime_test": "NOT RUN"
   }
 }

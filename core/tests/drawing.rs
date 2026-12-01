@@ -4,7 +4,7 @@ mod common;
 use common::*;
 use sharpness_gauge_core::{
     count_nodes, cache_layout, crop_span, Crop, relocate_prefix, cut_box, dim_box, draw_plan, drawn_rect, mask_box,
-    span_box, window_matches, CLIP_HEIGHT, CLIP_TOP, ENTRIES, NODE_CHILD, NODE_DRAWABLE, NODE_FLAGS, NODE_PARENT,
+    span_box, site_matches, CLIP_HEIGHT, CLIP_TOP, ENTRIES, NODE_CHILD, NODE_DRAWABLE, NODE_FLAGS, NODE_PARENT,
     NODE_SIBLING, NODE_VISIBLE, SCAN_LIMIT, SHARP_OBJECTS,
 };
 
@@ -403,22 +403,18 @@ fn the_shade_clip_node_fits_the_grown_tree_exactly() {
 }
 
 #[test]
-fn a_window_accepts_another_plugins_entry_hook_and_nothing_else() {
-    let original = core::array::from_fn::<u8, 32, _>(|i| i as u8 + 1);
-    assert!(window_matches(&original, &original));
+fn a_site_accepts_another_plugins_entry_hook_and_nothing_else() {
+    let original = core::array::from_fn::<u8, 8, _>(|i| i as u8 + 1);
+    assert!(site_matches(&original, &original));
 
     let mut hooked = original;
     hooked[..4].copy_from_slice(&0xe51f_f004u32.to_le_bytes());
-    hooked[4..8].copy_from_slice(&0x0320_1000u32.to_le_bytes());
-    assert!(window_matches(&hooked, &original));
+    hooked[4..].copy_from_slice(&0x0320_1000u32.to_le_bytes());
+    assert!(site_matches(&hooked, &original));
 
     let mut other_patch = original;
     other_patch[0] ^= 1;
-    assert!(!window_matches(&other_patch, &original));
-
-    let mut changed_later = hooked;
-    changed_later[8] ^= 1;
-    assert!(!window_matches(&changed_later, &original));
+    assert!(!site_matches(&other_patch, &original));
 }
 
 #[test]

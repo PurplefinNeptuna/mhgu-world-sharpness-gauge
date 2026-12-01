@@ -1,14 +1,14 @@
 //! Four Forge-owned trampolines: the draw walker (main+0xa494a0), the instance draw entry
 //! that hands it a controller (main+0xa39300, its first argument is the cGUIInstance owning
 //! the row), the scissor mask's enter handler (main+0xa4ba94) and the texture draw (main+0xa4fc9c).
-//! Installation is all-or-nothing: every signature window is checked before any write, and a
-//! failure restores the originals it touched.
+//! Installation is all-or-nothing: the build ID and each hook site's 8 bytes are checked before any
+//! write, and a failure restores the originals it touched.
 use crate::{
     gui,
     insert,
     memory,
     sampling,
-    signatures::{HOOK, INSTANCE_HOOK, MASK_ENTER_HOOK, SIGNATURES, TEXTURE_DRAW_HOOK},
+    signatures::{BUILD_NOTE, HOOK, INSTANCE_HOOK, MASK_ENTER_HOOK, SIGNATURES, TEXTURE_DRAW_HOOK},
 };
 use alloc::vec::Vec;
 use core::{
@@ -267,13 +267,24 @@ pub fn install() -> Result<Vec<Patch>, &'static str> {
     if base == 0 || base > 0xfe00_0000 || base & 3 != 0 || !memory::correct_program() {
         return Err("unsupported title/address");
     }
-    for &(offset, bytes) in SIGNATURES {
-        let mut actual = [0; 32];
-        if !memory::executable(base + offset, 32)
-            || !memory::copy(base + offset, &mut actual)
-            || !sharpness_gauge_core::window_matches(&actual, &bytes)
+    // Start-up compares only the build ID and the 8 bytes each hook replaces. The other windows are
+    // checked against the pinned NSO by scripts/verify.py, never here, so a plugin that hooks a
+    // function this one only calls, or code next to a site, cannot turn this one off.
+    let mut note = [0; 32];
+    if !memory::copy(base + BUILD_NOTE.0, &mut note) || note != BUILD_NOTE.1 {
+        return Err("MHGU 1.4.0 build ID not found");
+    }
+    for site in [HOOK, INSTANCE_HOOK, MASK_ENTER_HOOK, TEXTURE_DRAW_HOOK] {
+        let Some((_, window)) = SIGNATURES.iter().find(|(offset, _)| *offset == site) else {
+            return Err("MHGU 1.4.0 code mismatch at a hook site");
+        };
+        let expected: [u8; 8] = core::array::from_fn(|i| window[i]);
+        let mut actual = [0; 8];
+        if !memory::executable(base + site, 8)
+            || !memory::copy(base + site, &mut actual)
+            || !sharpness_gauge_core::site_matches(&actual, &expected)
         {
-            return Err("MHGU 1.4.0 code mismatch at a required function");
+            return Err("MHGU 1.4.0 code mismatch at a hook site");
         }
     }
     // The walker goes first (the row must be identifiable before the instance pair means

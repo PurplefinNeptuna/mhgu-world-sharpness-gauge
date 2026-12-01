@@ -44,7 +44,8 @@ restart the game.
 Works with the base game on Eden and on Ryujinx (Ryubing 1.3.3). On MHGURecomp it works beside KatLib and UIScale, and the cut follows a gauge
 scaled by UIScale. Switch hardware is untested.
 
-It can load alongside plugins that hook the same game functions.
+It can load alongside plugins that hook the same game functions or code next to them, such as the Frontier Style
+weapon mods (`mhgu-sdk.nro`).
 
 ## License
 

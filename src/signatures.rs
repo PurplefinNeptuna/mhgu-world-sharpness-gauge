@@ -1,7 +1,14 @@
 //! Exact 32-byte windows from the original main NSO. Ghidra's imported .text differs
 //! from the target, so signatures come only from these bytes (recorded in
 //! work/world-sharpness-gauge/PHASE0_RESEARCH.md). scripts/verify.py rechecks every
-//! window against the supplied input before a candidate is packaged.
+//! window against the supplied input before a candidate is packaged. At start the plugin
+//! compares only `BUILD_NOTE` and the first 8 bytes of each hook target's window.
+
+/// The GNU note holding the 16-byte build ID, with its header and name.
+pub const BUILD_NOTE: (u32, [u8; 32]) = (0x172e52c, [
+    0x04, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x47, 0x4e, 0x55, 0x00,
+    0xfb, 0x08, 0xf1, 0xd2, 0x0f, 0xd1, 0x20, 0x4f, 0xe7, 0x07, 0x06, 0x72, 0x77, 0x7f, 0x86, 0x9b,
+]);
 pub const HOOK: u32 = 0xa494a0;
 /// The instance draw entry main+0xa39300: the caller of the walker. Its 12-word
 /// window is already a required signature below, and its first argument is the

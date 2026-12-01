@@ -88,11 +88,13 @@ def verify():
         raise ValueError('Unrequested settings/overlay dependency')
     if 'forge_onImGuiFreeRender' in exports:
         raise ValueError('No free rendering is used by this mod')
-    expected={'romfs/nativeNX/plugins/'+NRO}
+    expected={'romfs/nativeNX/plugins/'+NRO,'manifest.json'}
     source=BUILD_ROOT/'package'
     actual={str(p.relative_to(source)) for p in source.rglob('*') if p.is_file()}
     if actual!=expected:
         raise ValueError('Unexpected runtime payload files: '+str(actual))
+    if (source/'manifest.json').read_bytes()!=(MOD/'manifest.json').read_bytes():
+        raise ValueError('Staged manifest.json differs from its source')
     record('verify.json',{'status':'PASSED','nro_sha256':digest(nro_path),'elf_sha256':digest(elf),
         'exports':sorted(exports),'strong_imports':sorted(imports),'signature_windows':windows,
         'hook_address':hex(HOOK),'hook_window_words':len(SIGNATURE_WINDOW),'hook_signature_unique_matches':1,
