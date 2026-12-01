@@ -5,9 +5,10 @@
 //!
 //! Three hooks: the draw walker (main+0xa494a0) finds the gauge controller and the local player;
 //! the instance draw entry (main+0xa39300) records the row instance; the scissor mask's enter
-//! handler (main+0xa4ba94) writes the clip box in the call that applies it. The build writes game memory and inserts one GUI
-//! object, so it changes what is drawn. `src/gui.rs` names the native code its row gates rest on. Forge supplies lifecycle, allocation and logging; stock Forge filters levels
-//! below ERROR, hence log::error! for diagnostics.
+//! handler (main+0xa4ba94) writes the clip box in the call that applies it. The build writes game
+//! memory and inserts one GUI object, so it changes what is drawn. `src/gui.rs` names the native
+//! code its row gates rest on. Forge supplies lifecycle, allocation and logging; stock Forge
+//! filters levels below ERROR, hence log::error! for diagnostics.
 #![no_std]
 extern crate alloc;
 use core::sync::atomic::{AtomicU32, Ordering};

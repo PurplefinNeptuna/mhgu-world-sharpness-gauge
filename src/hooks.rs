@@ -1,7 +1,8 @@
 //! Four Forge-owned trampolines: the draw walker (main+0xa494a0), the instance draw entry
 //! that hands it a controller (main+0xa39300, its first argument is the cGUIInstance owning
-//! the row), the scissor mask's enter handler (main+0xa4ba94) and the texture draw (main+0xa4fc9c). Installation is all-or-nothing: every signature window is checked before
-//! any write, and a failure restores the originals it touched.
+//! the row), the scissor mask's enter handler (main+0xa4ba94) and the texture draw (main+0xa4fc9c).
+//! Installation is all-or-nothing: every signature window is checked before any write, and a
+//! failure restores the originals it touched.
 use crate::{
     gui,
     insert,
