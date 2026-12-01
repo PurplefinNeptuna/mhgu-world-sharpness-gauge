@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "mod": "world-sharpness-gauge",
-  "status": "PUBLISHED",
-  "reason": "r70 approved for distribution. It sizes the crop from the quad the draw really builds (the float authored width at +0xb4, 88 px), so a full bar is no longer cut short, and draws the cut and shade as the sprites' own geometry so the cut follows a HUD moved by gu-native.",
+  "status": "DEVELOPMENT",
+  "reason": "Start-up checks only the build ID and the hook sites, so it loads beside the MHGU SDK",
   "publication": {
-    "published": true,
-    "url": "https://github.com/PurplefinNeptuna/mhgu-world-sharpness-gauge/releases/tag/r70",
-    "date": "2026-11-24"
+    "published": false,
+    "url": null,
+    "date": null
   },
-  "version": "r70",
+  "version": "r71",
   "package_name": "world-sharpness-gauge",
-  "archive": "world-sharpness-gauge-r70.zip",
-  "runtime_test": "The user ran r70 on MHGURecomp (updater 0.16.0), 1920x1080, FSR 3.1 NativeAA on 2026-11-10 and answered \"Both work\" when asked whether the 22:26 MHGURecomp run gave steady numbers and a full gauge with the dark part where it belongs. recomplog.txt: \"World Sharpness Gauge r70 loaded (clips the sharpness gauge to the fill inside its tier)\", \"WSG r70 scissor mask inserted: mask=0xc409bb0 map=0xc3881d0 entries=7 cache=0xc3dd370 records=13 dim=0xc3cdce0 clip=0xc3ce120\". Installed NROs in Eden and MHGURecomp match the payload hash. Eden and Ryubing were not run with r70.",
+  "archive": "world-sharpness-gauge-r71-candidate.zip",
+  "runtime_test": "r71 has not run. See EVIDENCE.json.",
   "runtime_active": true,
   "gamebanana": {
     "compact_html": true,
@@ -102,7 +102,7 @@
     "manual": [
       "mods/world-sharpness-gauge/EVIDENCE.json"
     ],
-    "static_summary": "r70: pinned toolchain build; 32 host fixtures passed, four of them for crop_span (one for the authored 88 px quad); verify PASSED. The draw uploads node+0x10 (main+0xa4fd10/0xa4fd38, r1 = node+0x10) and rebuilds the UVs from +0x10c later in the same call (main+0xa4fe44); a mask with +0xa4 bit 0 clear applies and restores no scissor (main+0xa4bbe0, main+0xa4bce4). Fill research as r68: see EVIDENCE.json and work/world-sharpness-gauge/.",
+    "static_summary": "r71: not built yet.",
     "manual_summary": "The user ran r70 on MHGURecomp (updater 0.16.0), 1920x1080, FSR 3.1 NativeAA on 2026-11-10 and answered \"Both work\" when asked whether the 22:26 MHGURecomp run gave steady numbers and a full gauge with the dark part where it belongs. recomplog.txt: \"World Sharpness Gauge r70 loaded (clips the sharpness gauge to the fill inside its tier)\", \"WSG r70 scissor mask inserted: mask=0xc409bb0 map=0xc3881d0 entries=7 cache=0xc3dd370 records=13 dim=0xc3cdce0 clip=0xc3ce120\". Installed NROs in Eden and MHGURecomp match the payload hash. Eden and Ryubing were not run with r70."
   },
   "dependencies": [
@@ -118,12 +118,11 @@
   },
   "payloads": {
     "romfs/nativeNX/plugins/world_sharpness_gauge.nro": {
-      "source": "build/world-sharpness-gauge/candidates/r70/package/romfs/nativeNX/plugins/world_sharpness_gauge.nro",
-      "sha256": "bfd9301f7ad2014971d2b056d088551b3a37313effc4139bc31a85c3e5e2600a"
+      "source": "build/world-sharpness-gauge/candidates/r71/package/romfs/nativeNX/plugins/world_sharpness_gauge.nro",
+      "sha256": ""
     }
   },
-  "approval": {
-    "date": "2026-11-10",
-    "basis": "The user approved r70 on 2026-11-10: \"also promote damage number and world sharpness gauge\", and answered \"Both work\" when asked whether the 22:26 MHGURecomp run gave steady numbers and a full gauge with the dark part where it belongs. That covers the gauge on MHGURecomp at 1920x1080; it does not cover Eden, Ryubing, Switch hardware, a live UIScale drag or Heavy Polish over the banded bar."
-  }
+  "candidate": "build/world-sharpness-gauge/candidates/r71/delivery",
+  "candidate_builder": "scripts/build.py",
+  "archives": {}
 }
