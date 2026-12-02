@@ -1661,7 +1661,7 @@
     "recomp_lines": [
       "[forge] [INFO] World Sharpness Gauge r71 loaded (clips the sharpness gauge to the fill inside its tier)"
     ],
-    "note": "Launched mods include 0-mhgu-sdk, Purple-lib r35, Lock-on Target r7, WishFinder, Skin Loader r64, Multiplayer Roaming r17, Village Quests in Hub r8 and World Sharpness Gauge r71. The run ends \"[exit] code 0 (closed normally)\". No scissor-mask, bar or cut line appears at a log level that printed info lines, so this log does not show the gauge being drawn; the gauge working is in the tester's report only.",
+    "note": "Launched mods include 0-mhgu-sdk, Purple-lib r35, Lock-on Target r7, WishFinder, Skin Loader r64, Multiplayer Roaming r17, Village Quests in Hub r8 and World Sharpness Gauge r71. The run ends \"[exit] code 0 (closed normally)\". The tester saw the gauge working, also on the MHGU SDK's Tonfa and Magnet Spike (\"wsg working, even on tonfa or magnet spikes\"). This log shows no quest and no scissor-mask, bar or cut line; MHGURecomp replaces the log each launch, so the quest run the tester describes is not in it.",
     "accepted": "Gameplay-accepted on MHGURecomp beside the MHGU SDK, unitemized."
   }
 }
