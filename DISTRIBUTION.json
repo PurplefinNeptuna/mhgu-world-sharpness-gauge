@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mod": "world-sharpness-gauge",
-  "status": "DEVELOPMENT",
+  "status": "READY_TO_DISTRIBUTE",
   "reason": "Start-up checks only the build ID and the hook sites, so it loads beside the MHGU SDK",
   "publication": {
     "published": false,
@@ -10,7 +10,7 @@
   },
   "version": "r71",
   "package_name": "world-sharpness-gauge",
-  "archive": "world-sharpness-gauge-r71-candidate.zip",
+  "archive": "world-sharpness-gauge-r71.zip",
   "runtime_test": "r71 is gameplay-accepted on MHGURecomp beside the MHGU SDK (\"ok, all working\"). See EVIDENCE.json.",
   "runtime_active": true,
   "gamebanana": {
@@ -120,14 +120,16 @@
   "payloads": {
     "romfs/nativeNX/plugins/world_sharpness_gauge.nro": {
       "source": "build/world-sharpness-gauge/candidates/r71/package/romfs/nativeNX/plugins/world_sharpness_gauge.nro",
-      "sha256": ""
+      "sha256": "a9c9c639937352a5f89813ab08356aed7f27d82527cfba5ff9c9f219d40bd98e"
     },
     "manifest.json": {
       "source": "build/world-sharpness-gauge/candidates/r71/package/manifest.json",
-      "sha256": ""
+      "sha256": "38a0129678155aa916e5c05eeaf50d9cf7d6be3a02263ea360c8ed8d7633173e"
     }
   },
-  "candidate": "build/world-sharpness-gauge/candidates/r71/delivery",
-  "candidate_builder": "scripts/build.py",
-  "archives": {}
+  "archives": {},
+  "approval": {
+    "date": "2026-12-02",
+    "basis": "r71 gameplay-accepted on MHGURecomp (2026-12-02), installed NRO hashes a9c9c639 world-sharpness-gauge/romfs/nativeNX/plugins/world_sharpness_gauge.nro; promoted on the user's request"
+  }
 }
