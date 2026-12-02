@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "mod": "world-sharpness-gauge",
-  "status": "READY_TO_DISTRIBUTE",
+  "status": "PUBLISHED",
   "reason": "Start-up checks only the build ID and the hook sites, so it loads beside the MHGU SDK",
   "publication": {
-    "published": false,
-    "url": null,
-    "date": null
+    "published": true,
+    "url": "https://github.com/PurplefinNeptuna/mhgu-world-sharpness-gauge/releases/tag/r71",
+    "date": "2026-12-02"
   },
   "version": "r71",
   "package_name": "world-sharpness-gauge",
