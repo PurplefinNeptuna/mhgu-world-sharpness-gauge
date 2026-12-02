@@ -1652,5 +1652,16 @@
       "32 host tests (13 behavior, 19 drawing, split from one file); verify: every window and the build ID note against the pinned NSO, hook window uniqueness, flag-rule audit, payload inventory with manifest.json"
     ],
     "runtime_test": "NOT RUN"
+  },
+  "recomp_r71_sdk_2026_12_02": {
+    "emulator": "MHGURecomp Linux",
+    "nro_sha256": "a9c9c639937352a5f89813ab08356aed7f27d82527cfba5ff9c9f219d40bd98e",
+    "user_report": "ok, all working",
+    "recomp_log": "/mnt/storage2/Programs/MHGURecomp/recomplog.txt",
+    "recomp_lines": [
+      "[forge] [INFO] World Sharpness Gauge r71 loaded (clips the sharpness gauge to the fill inside its tier)"
+    ],
+    "note": "Launched mods include 0-mhgu-sdk, Purple-lib r35, Lock-on Target r7, WishFinder, Skin Loader r64, Multiplayer Roaming r17, Village Quests in Hub r8 and World Sharpness Gauge r71. The run ends \"[exit] code 0 (closed normally)\". No scissor-mask, bar or cut line appears at a log level that printed info lines, so this log does not show the gauge being drawn; the gauge working is in the tester's report only.",
+    "accepted": "Gameplay-accepted on MHGURecomp beside the MHGU SDK, unitemized."
   }
 }

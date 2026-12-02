@@ -11,7 +11,7 @@
   "version": "r71",
   "package_name": "world-sharpness-gauge",
   "archive": "world-sharpness-gauge-r71-candidate.zip",
-  "runtime_test": "r71 has not run. See EVIDENCE.json.",
+  "runtime_test": "r71 is gameplay-accepted on MHGURecomp beside the MHGU SDK (\"ok, all working\"). See EVIDENCE.json.",
   "runtime_active": true,
   "gamebanana": {
     "compact_html": true,
@@ -65,7 +65,7 @@
   },
   "target": "MHGU Nintendo Switch 1.4.0; upstream Forge 1.5.1; Eden/Ryujinx. Base game and optional MHGU HD Project.",
   "limitations": [
-    "r71 has not run; its only changes are the start-up check, the log levels and manifest.json",
+    "r71 is gameplay-accepted on MHGURecomp beside the MHGU SDK, unitemized; Eden, Ryubing and Switch hardware were not run with it",
     "r70 ran on MHGURecomp with a player report of a full gauge and the dark part in place; Eden and Ryubing were not run with r70; the edge glyph draws only under Heavy Polish, so `edge=0` without it is expected",
     "a live drag in UIScale's editor has no report",
     "r67 has a player report on MHGURecomp beside KatLib and UIScale, and logs from one plain Eden session",
@@ -103,7 +103,7 @@
     "manual": [
       "mods/world-sharpness-gauge/EVIDENCE.json"
     ],
-    "static_summary": "r71: 32 host tests pass (core site check with a foreign Forge pair), and verify checks every window and the build ID note against the pinned NSO with manifest.json in the payload; packaged as a DEVELOPMENT candidate. Not run.",
+    "static_summary": "r71: 32 host tests pass (core site check with a foreign Forge pair), and verify checks every window and the build ID note against the pinned NSO with manifest.json in the payload; packaged as a DEVELOPMENT candidate. Gameplay-accepted on MHGURecomp (\"ok, all working\").",
     "manual_summary": "The user ran r70 on MHGURecomp (updater 0.16.0), 1920x1080, FSR 3.1 NativeAA on 2026-11-10 and answered \"Both work\" when asked whether the 22:26 MHGURecomp run gave steady numbers and a full gauge with the dark part where it belongs. recomplog.txt: \"World Sharpness Gauge r70 loaded (clips the sharpness gauge to the fill inside its tier)\", \"WSG r70 scissor mask inserted: mask=0xc409bb0 map=0xc3881d0 entries=7 cache=0xc3dd370 records=13 dim=0xc3cdce0 clip=0xc3ce120\". Installed NROs in Eden and MHGURecomp match the payload hash. Eden and Ryubing were not run with r70."
   },
   "dependencies": [
