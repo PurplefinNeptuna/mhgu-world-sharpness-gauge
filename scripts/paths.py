@@ -16,7 +16,7 @@ for key in ('rust_bin','cargo_home','cargo_forge','devkitarm','inputs','python')
 VERSION='r71'
 BUILD_ROOT=ROOT/('build/world-sharpness-gauge/candidates/'+VERSION)
 WORK_ROOT=ROOT/('work/world-sharpness-gauge/candidates/'+VERSION)
-CARGO_TARGET=WORK_ROOT/'cargo-target'
+CARGO_TARGET=ROOT/'work/world-sharpness-gauge/cargo-target'
 FORGE=MOD/'vendor/forge-rs'
 PYTHON=Path(CONFIG.get('python',sys.executable))
 def input_path(name):
