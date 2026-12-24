@@ -4,6 +4,8 @@ Worked example from `mods/world-sharpness-gauge/`. Game facts it rests on are in
 
 ## Draw block prefix
 
+Distinguish row +4 (four objects and fifteen sequences) from sizing halfwords at +8 and +10 (three and sixteen).
+Insertion requires agreement with the node count, 1–64 nodes and at most 4,096 track slots.
 The row's draw block (`root+0xa4`) starts with `sequences * 12` bytes of animation tracks, 192 here. Row setup loads the block at
 main+0xa38cfc and main+0xa484c4 stores each object's slice of it at `+0x64`, writing the object's address at `+8` of each 12-byte
 track. The row update main+0xa4915c walks the first `row+4` map entries (controller, bar, glow, edge) and, for an object with bit 23,
@@ -26,7 +28,7 @@ General GUI rules (masks, cache and map growth, teardown) are in the forge-moddi
 - Insertion after discovery calls the game's allocators for new objects, the map and the cache.
   The old four-word map is left allocated, costing 16 bytes per successful map growth (`src/insert/build.rs`).
   The hooks defer logging to update.
-- Discovery cadence: one attempt every 60 walker calls, so a few fractions of a second per HUD. Nothing is queued; formatting and logging happen only in `forge_onUpdate`.
+- Attempt discovery every 60 walker calls. This is not a fixed elapsed time. Log from forge_onUpdate.
 - Fill math, in `core`: require a maximum `> 0`, find the band by binary search on the supplied
   points-to-tier function, compute `(current - floor) * 10_000 / (ceiling - floor)` in `i64`, clamp
   to 0 through 10,000 and keep probes between zero and maximum.
@@ -87,6 +89,8 @@ General GUI rules (masks, cache and map growth, teardown) are in the forge-moddi
   Markers' order, `SamplerState` from the bar (authored 2, stored in the low nibble of `+0x108` by
   main+0xa4fa5c), the `Texture` id last, then the window through the setter. Stages 50..52 are additive: no
   copy, and the gauge looks like the plain cut.
+  Failure to build the clip mask (53 or 54) aborts insertion. Cache failure after map publication leaves the enlarged map.
+  Link only after growing storage. Without the copy the mask needs nine command records.
 - **Transform.** Bit 17 of `+0x54` is transform dirty. The walk main+0xa4964c, started by main+0xa39c40 when
   root `+0x8c` bit 1 is set, calls setMatrix (slot 0x44, main+0xa4e604 for a texture) only on a node with
   that bit, and pushes the bits to children only from a dirty node. Mask defaults come from factory

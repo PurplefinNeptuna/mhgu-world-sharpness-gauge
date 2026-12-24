@@ -20,7 +20,8 @@ threshold answer with the tier below, which is why `ceiling` is a point of the t
 tier rule (`main+0xf4794`) counts thresholds strictly below the points, and all 164 kireaji rows are
 monotonic, so the rule is monotonic and the search is sound. Every gate and lookup failure in the function answers tier 0 for any points, and the fill is then `current / maximum`.
 A band of 5 points moves the bar about 14 px per point and then drops to the next
-tier at full; 70 of the 164 rows have a zero-width band and the rule never lands in one.
+tier at full. In table/kireajiData.kad, 58 of 164 rows contain repeated thresholds.
+Together they have 70 zero-width bands. Count equal adjacent pairs separately from affected rows.
 
 The `ceiling` clip to `mMaxSharpness` is the whole buff answer, because that field is what the game
 clamps points against:
