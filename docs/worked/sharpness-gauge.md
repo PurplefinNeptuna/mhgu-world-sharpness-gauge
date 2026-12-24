@@ -21,19 +21,18 @@ General GUI rules (masks, cache and map growth, teardown) are in the forge-moddi
   validates the 16-byte continuation (original bytes, branch opcode, `target+8`)
   and rolls back on any mismatch. Hook struct size 24, `context` at 12, `ctx_cell`
   at 16 (compile-time asserts).
-- No `MSR` anywhere in the plugin (`verify.py` disassembly gate). The walker's
-  relocated window keeps `cmp r1,#0` with the flag-consuming `popeq`, and holds no
-  SEL/USAD8/MRS/MSR, so no `APSR_g`/`APSR_nzcvqg` producer is separated from
-  its consumer.
-- Inside the hooks: no allocation, formatting, file access or logging. Reads go
-  through `memory::word`, which queries the mapping per access.
+- The walker trampoline copies PUSH and MOV. The following CMP and conditional POP stay together in main.
+  The plugin's verify script rejects MSR instructions.
+- Insertion after discovery calls the game's allocators for new objects, the map and the cache.
+  The old four-word map is left allocated, costing 16 bytes per successful map growth (`src/insert/build.rs`).
+  The hooks defer logging to update.
 - Discovery cadence: one attempt every 60 walker calls, so a few fractions of a second per HUD. Nothing is queued; formatting and logging happen only in `forge_onUpdate`.
 - Fill math, in `core`: require a maximum `> 0`, find the band by binary search on the supplied
   points-to-tier function, compute `(current - floor) * 10_000 / (ceiling - floor)` in `i64`, clamp
-  to `0..=10000`, and keep every probe inside `0..=maximum`. A zero, negative, missing or
-  above-maximum state yields no ratio; above maximum draws full, depletion floors at empty. Nothing
-  is divided by an unverified band width, and no native call happens before `src/sampling.rs`'s gates.
-- Native calls run only in the mask's enter handler, from `sampling::fill`: about 18 per frame
+  to 0 through 10,000 and keep probes between zero and maximum.
+  A nonpositive maximum or unreadable tier yields no ratio. Current points clamp to that interval.
+  Zero or negative current draws empty. Above maximum draws full for a valid band.
+- Tier probes run at mask entry in `sampling::fill`. The number of calls varies
   (two searches over at most 450 points), each behind `memory::executable`. Nothing is cached, so a
   weapon change needs no invalidation; add a band cache keyed by `(points, maximum, tier)` only if a
   run shows a cost.
@@ -92,4 +91,4 @@ General GUI rules (masks, cache and map growth, teardown) are in the forge-moddi
   root `+0x8c` bit 1 is set, calls setMatrix (slot 0x44, main+0xa4e604 for a texture) only on a node with
   that bit, and pushes the bits to children only from a dirty node. Mask defaults come from factory
   main+0xa4b6cc, which is reached through the class table at main+0x178ff04.
-- **Lifecycle.** A gauge row lasts one quest. Inference: 21 of 24 row ends across 19 saved logs land within 40 s of the game's save commit (the other 3 sit near the end of their logs), the shortest gap from a row's end to the next insertion is 124 s, rows live 240..1827 s apart from one of 59 s that also ends beside a save commit, and testers report area changes and faints with no re-insertion. No log line marks an area change; the count is in `work/world-sharpness-gauge/ROW_LIFETIME_AND_FIXED_TIER_RESEARCH.md`. The walker hook checks the marker and links read-only; on failure it runs `hooks::teardown_gauge_row`, so the next row is read and inserted like the first. The mask's enter disables a mask whose links are gone. Forge has no plugin unload, so nothing is undone at removal.
+- **Lifecycle.** Inference from saved observations suggests one row per quest. 21 of 24 row ends across 19 saved logs land within 40 s of the game's save commit (the other 3 sit near the end of their logs), the shortest gap from a row's end to the next insertion is 124 s, rows live 240..1827 s apart from one of 59 s that also ends beside a save commit, and testers report area changes and faints with no re-insertion. No log line marks an area change; the count is in `work/world-sharpness-gauge/ROW_LIFETIME_AND_FIXED_TIER_RESEARCH.md`. The walker hook checks the marker and links read-only; on failure it runs `hooks::teardown_gauge_row`, so the next row is read and inserted like the first. The mask's enter disables a mask whose links are gone. Forge has no plugin unload, so nothing is undone at removal.
